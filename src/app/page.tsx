@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 type Ping = { status: string; app: string };
@@ -19,7 +20,7 @@ async function ApiStatus() {
   if (!ping) {
     return (
       <p className="text-amber-600">
-        Can't reach the API right now. It might be waking up, try again in a minute.
+        Could not reach the API. It might be waking up, try again in a minute.
       </p>
     );
   }
@@ -38,6 +39,10 @@ export default function Home() {
           <ApiStatus />
         </Suspense>
       </div>
+
+      <Link href="/login" className="mt-8 inline-block rounded bg-black px-4 py-2 text-white">
+        Log in
+      </Link>
     </main>
   );
 }
