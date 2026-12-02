@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { login } from "./actions";
 
 export function LoginForm() {
-  // state holds the error message from the server, pending is true while it's working
+  // state has the error from the server, pending is true while it's working
   const [state, formAction, pending] = useActionState(login, undefined);
 
   return (

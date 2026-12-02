@@ -27,7 +27,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const { accessToken, expiresIn } = await res.json();
   await saveToken(accessToken, expiresIn);
 
-  // redirect works by throwing, so it has to sit outside the try/catch above
+  // redirect works by throwing so it has to sit outside the try/catch
   redirect("/dashboard");
 }
 
