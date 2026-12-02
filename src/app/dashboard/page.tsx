@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getCurrentUser, getJobs, getShifts } from "@/lib/data";
+import { getCurrentUser, getFortnightHours, getJobs, getShifts } from "@/lib/data";
 import { formatDay, formatMoney, formatTime, paidHours } from "@/lib/format";
 import { logout } from "../login/actions";
+import { VisaHours } from "./visa-hours";
 
 export default function DashboardPage() {
   return (
@@ -16,8 +17,13 @@ export default function DashboardPage() {
 
 // reads the login cookie so it has to sit inside suspense
 async function Dashboard() {
-  // ask for all three at once instead of one after another
-  const [user, jobs, shifts] = await Promise.all([getCurrentUser(), getJobs(), getShifts()]);
+  // ask for everything at once instead of one after another
+  const [user, jobs, shifts, fortnights] = await Promise.all([
+    getCurrentUser(),
+    getJobs(),
+    getShifts(),
+    getFortnightHours(),
+  ]);
 
   // fine for a total on screen, the api does the real money maths with BigDecimal
   const totalPay = shifts.reduce((sum, s) => sum + s.pay, 0);
@@ -31,6 +37,8 @@ async function Dashboard() {
           <button className="rounded border px-3 py-1 text-sm">Log out</button>
         </form>
       </div>
+
+      <VisaHours fortnights={fortnights} />
 
       <section className="mt-10">
         <div className="flex items-center justify-between">
