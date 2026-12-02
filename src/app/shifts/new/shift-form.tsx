@@ -72,7 +72,7 @@ export function ShiftForm({ jobs }: { jobs: JobOption[] }) {
         </div>
       )}
 
-      <button disabled={pending} className="rounded bg-black px-4 py-2 text-white disabled:opacity-50">
+      <button disabled={pending} className="rounded bg-black px-4 py-2 text-white disabled:opacity-50 dark:bg-white dark:text-black">
         {pending ? "Saving..." : "Save shift"}
       </button>
     </form>

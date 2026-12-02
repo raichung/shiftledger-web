@@ -9,10 +9,12 @@ The Next.js frontend for [ShiftLedger](https://github.com/raichung/shiftledger),
 
 ## What it does
 
+- Sign up, or click **Try the demo** for a throwaway account with two jobs and a fortnight of sample shifts
 - Log in and out, with the login token kept in an httpOnly cookie
 - Add jobs with weekday, Saturday, Sunday and public holiday rates
 - Log shifts, including overnight ones that finish after midnight
 - Dashboard with every shift, paid hours and pay, plus totals
+- Visa hours card for the two fortnights around today
 - Shows the API's errors (like overlapping shifts) and the 48-hour visa warning
 
 ## How it works
@@ -44,12 +46,15 @@ src/
 ├── app/
 │   ├── page.tsx        home, live API status
 │   ├── login/          login form and server actions
+│   ├── signup/         sign up form
+│   ├── demo/           try the demo button
 │   ├── dashboard/      jobs, shifts and pay
 │   ├── jobs/new/       add a job
 │   └── shifts/new/     log a shift
 └── lib/
     ├── api.ts          calls the API with the login token
     ├── session.ts      login cookie
+    ├── auth.ts         sign up and log in
     ├── data.ts         user, jobs, shifts
     ├── time.ts         Adelaide time offsets
     └── format.ts       money, dates, hours

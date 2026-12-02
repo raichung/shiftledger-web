@@ -17,9 +17,20 @@ export function adelaideDateTime(date: string, time: string) {
   return local + offsetAt(new Date(local + guess));
 }
 
-// "2026-12-31" -> "2027-01-01"
-export function nextDay(date: string) {
+// today's date in adelaide, like "2026-12-02" (en-CA happens to write dates that way)
+export function adelaideToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Adelaide" }).format(new Date());
+}
+
+// "2026-12-31" plus 1 -> "2027-01-01"
+export function addDays(date: string, days: number) {
   const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
+}
+
+// the monday on or before a date
+export function mondayOf(date: string) {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay(); // sunday is 0
+  return addDays(date, -((day + 6) % 7));
 }

@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
-import { adelaideDateTime, nextDay } from "@/lib/time";
+import { addDays, adelaideDateTime } from "@/lib/time";
 
 type Values = { jobId: string; date: string; start: string; end: string; breakMinutes: string; note: string };
 export type ShiftState = { error?: string; warnings?: string[]; values?: Values } | undefined;
@@ -19,7 +19,7 @@ export async function createShift(_prev: ShiftState, formData: FormData): Promis
   };
 
   // finish time earlier than start time means it went past midnight
-  const endDate = values.end < values.start ? nextDay(values.date) : values.date;
+  const endDate = values.end < values.start ? addDays(values.date, 1) : values.date;
 
   let warnings: string[];
   try {

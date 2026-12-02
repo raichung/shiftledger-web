@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { DemoButton } from "./demo/demo-button";
 
 type Ping = { status: string; app: string };
 
@@ -40,9 +41,18 @@ export default function Home() {
         </Suspense>
       </div>
 
-      <Link href="/login" className="mt-8 inline-block rounded bg-black px-4 py-2 text-white">
-        Log in
-      </Link>
+      <div className="mt-8 flex gap-3">
+        <Link href="/login" className="rounded bg-black px-4 py-2 text-white dark:bg-white dark:text-black">
+          Log in
+        </Link>
+        <Link href="/signup" className="rounded border px-4 py-2">
+          Sign up
+        </Link>
+      </div>
+
+      <div className="mt-8 max-w-sm">
+        <DemoButton />
+      </div>
     </main>
   );
 }
