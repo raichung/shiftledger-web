@@ -1,9 +1,56 @@
 # ShiftLedger Web
 
-Next.js frontend for the [ShiftLedger API](https://github.com/raichung/shiftledger). Work in progress.
+**Live:** https://shiftledger-web.vercel.app
+(the API is on free hosting, so the first load after a quiet spell can take a minute while it wakes up)
 
-## Run locally
+The Next.js frontend for [ShiftLedger](https://github.com/raichung/shiftledger), my Spring Boot API that works out pay for casual shifts and keeps an eye on the 48-hour student visa limit.
 
-    cp .env.example .env.local   # then set API_URL
-    npm install
-    npm run dev
+**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, deployed on Vercel
+
+## What it does
+
+- Log in and out, with the login token kept in an httpOnly cookie
+- Add jobs with weekday, Saturday, Sunday and public holiday rates
+- Log shifts, including overnight ones that finish after midnight
+- Dashboard with every shift, paid hours and pay, plus totals
+- Shows the API's errors (like overlapping shifts) and the 48-hour visa warning
+
+## How it works
+
+- **The browser never calls the API directly.** Pages and server actions call it from the Next.js server, so there's no CORS setup and the API url stays private.
+- **Login token in an httpOnly cookie.** JavaScript in the page can't read it, which keeps it safe from XSS. It expires after an hour, same as the token.
+- **Server actions for forms.** Login, add job and log shift post straight to server functions. Errors come back to the form without losing what you typed.
+- **Streaming with Suspense.** The page shell loads instantly and the parts that need the API stream in after, so a slow API doesn't block the whole page.
+- **Adelaide time.** Shift times go to the API with the right offset (+10:30 or +09:30), even on the nights daylight saving changes.
+
+## Run it locally
+
+You need Node 20 or newer, and the [API](https://github.com/raichung/shiftledger) running locally (or use the live one).
+
+```bash
+git clone https://github.com/raichung/shiftledger-web.git
+cd shiftledger-web
+cp .env.example .env.local   # then set API_URL, like http://localhost:8080
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Project structure
+
+```
+src/
+├── app/
+│   ├── page.tsx        home, live API status
+│   ├── login/          login form and server actions
+│   ├── dashboard/      jobs, shifts and pay
+│   ├── jobs/new/       add a job
+│   └── shifts/new/     log a shift
+└── lib/
+    ├── api.ts          calls the API with the login token
+    ├── session.ts      login cookie
+    ├── data.ts         user, jobs, shifts
+    ├── time.ts         Adelaide time offsets
+    └── format.ts       money, dates, hours
+```
