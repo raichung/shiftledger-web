@@ -7,7 +7,7 @@ import { addDays, adelaideDateTime, adelaideToday, mondayOf } from "@/lib/time";
 
 const JOBS = [
   { employerName: "Corner Cafe", weekdayRate: 30.5, saturdayRate: 36.6, sundayRate: 42.7, publicHolidayRate: 61 },
-  { employerName: "Campus Library", weekdayRate: 28, saturdayRate: 33.6, sundayRate: 39.2, publicHolidayRate: 56 },
+  { employerName: "Campus IT Help Desk", weekdayRate: 32, saturdayRate: 38.4, sundayRate: 44.8, publicHolidayRate: 64 },
 ];
 
 // [job, days after last monday, start, finish, break minutes]

@@ -1,18 +1,18 @@
 import Link from "next/link";
+import { AuthShell } from "@/components/auth-shell";
+import { ui } from "@/components/ui";
 import { SignupForm } from "./signup-form";
 
 export default function SignupPage() {
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-16">
-      <h1 className="text-2xl font-bold">Create an account</h1>
-      <p className="mt-2 text-gray-600">Track your shifts, pay and visa hours.</p>
+    <AuthShell title="Create an account" subtitle="Track your shifts, pay and visa hours.">
       <SignupForm />
-      <p className="mt-6 text-sm text-gray-600">
+      <p className="mt-6 text-sm text-zinc-400">
         Already have an account?{" "}
-        <Link href="/login" className="underline">
+        <Link href="/login" className={ui.link}>
           Log in
         </Link>
       </p>
-    </main>
+    </AuthShell>
   );
 }

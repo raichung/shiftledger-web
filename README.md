@@ -5,7 +5,7 @@
 
 The Next.js frontend for [ShiftLedger](https://github.com/raichung/shiftledger), my Spring Boot API that works out pay for casual shifts and keeps an eye on the 48-hour student visa limit.
 
-**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, deployed on Vercel
+**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS (dark theme), deployed on Vercel
 
 ## What it does
 
@@ -13,6 +13,7 @@ The Next.js frontend for [ShiftLedger](https://github.com/raichung/shiftledger),
 - Log in and out, with the login token kept in an httpOnly cookie
 - Add jobs with weekday, Saturday, Sunday and public holiday rates
 - Log shifts, including overnight ones that finish after midnight
+- **Quick log with AI:** type a shift in plain words ("worked 5 to 11 at the cafe saturday, 30 min break") and the form fills in for you to check and save
 - Dashboard with every shift, paid hours and pay, plus totals
 - Visa hours card for the two fortnights around today
 - Shows the API's errors (like overlapping shifts) and the 48-hour visa warning
@@ -24,6 +25,16 @@ The Next.js frontend for [ShiftLedger](https://github.com/raichung/shiftledger),
 - **Server actions for forms.** Login, add job and log shift post straight to server functions. Errors come back to the form without losing what you typed.
 - **Streaming with Suspense.** The page shell loads instantly and the parts that need the API stream in after, so a slow API doesn't block the whole page.
 - **Adelaide time.** Shift times go to the API with the right offset (+10:30 or +09:30), even on the nights daylight saving changes.
+
+## The AI quick log
+
+On the Log shift page, the violet card sends your sentence to the API's `/api/v1/shifts/parse` endpoint, which asks Claude to read it. What comes back is only a draft:
+
+- A green card shows what it understood (job, date, time, break, paid hours), and the form below is filled in.
+- If something is missing, an amber card says what, and you fix it in the form.
+- If the AI is down or rate limited, a red card says so and the normal form still works.
+
+Nothing is saved until you press the button, and saving goes through the same API call as a hand-typed shift. The model never touches your data directly.
 
 ## Run it locally
 
@@ -50,12 +61,14 @@ src/
 │   ├── demo/           try the demo button
 │   ├── dashboard/      jobs, shifts and pay
 │   ├── jobs/new/       add a job
-│   └── shifts/new/     log a shift
+│   └── shifts/new/     log a shift, with the AI quick log
+├── components/         header, logo, icons, shared styles
 └── lib/
     ├── api.ts          calls the API with the login token
     ├── session.ts      login cookie
     ├── auth.ts         sign up and log in
     ├── data.ts         user, jobs, shifts
+    ├── types.ts        API response types
     ├── time.ts         Adelaide time offsets
     └── format.ts       money, dates, hours
 ```
