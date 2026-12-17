@@ -1,19 +1,22 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AppHeader } from "@/components/app-header";
+import { ui } from "@/components/ui";
 import { getJobs } from "@/lib/data";
-import { ShiftForm } from "./shift-form";
+import { QuickEntry } from "./quick-entry";
 
 export default function NewShiftPage() {
   return (
-    <main className="mx-auto w-full max-w-md px-6 py-16">
-      <Link href="/dashboard" className="text-sm underline">
-        Back
-      </Link>
-      <h1 className="mt-4 text-2xl font-bold">Log a shift</h1>
-      <Suspense fallback={<p className="mt-6 text-gray-500">Loading your jobs...</p>}>
-        <ShiftFormWithJobs />
-      </Suspense>
-    </main>
+    <>
+      <AppHeader />
+      <main className={`${ui.page} max-w-xl`}>
+        <h1 className="text-2xl font-semibold">Log a shift</h1>
+        <p className="mt-1 text-zinc-400">Type it in plain words or fill in the form.</p>
+        <Suspense fallback={<p className={`mt-6 ${ui.muted}`}>Loading your jobs...</p>}>
+          <ShiftFormWithJobs />
+        </Suspense>
+      </main>
+    </>
   );
 }
 
@@ -23,13 +26,13 @@ async function ShiftFormWithJobs() {
 
   if (jobs.length === 0) {
     return (
-      <p className="mt-6">
-        Add a job first.{" "}
-        <Link href="/jobs/new" className="underline">
+      <div className={`mt-6 ${ui.card}`}>
+        <p className="text-zinc-300">Add a job first so we know your pay rates.</p>
+        <Link href="/jobs/new" className={`mt-4 ${ui.button}`}>
           Add job
         </Link>
-      </p>
+      </div>
     );
   }
-  return <ShiftForm jobs={jobs.map((job) => ({ id: job.id, name: job.employerName }))} />;
+  return <QuickEntry jobs={jobs.map((job) => ({ id: job.id, name: job.employerName }))} />;
 }

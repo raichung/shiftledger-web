@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { ui } from "@/components/ui";
 import { login } from "./actions";
 
 export function LoginForm() {
@@ -8,32 +9,32 @@ export function LoginForm() {
   const [state, formAction, pending] = useActionState(login, undefined);
 
   return (
-    <form action={formAction} className="mt-8 flex flex-col gap-4">
+    <form action={formAction} className="mt-6 flex flex-col gap-4">
       <label className="flex flex-col gap-1">
-        <span className="text-sm text-gray-600">Email</span>
+        <span className={ui.label}>Email</span>
         <input
           name="email"
           type="email"
           required
           autoComplete="email"
           defaultValue={state?.email}
-          className="rounded border px-3 py-2"
+          className={ui.input}
         />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-sm text-gray-600">Password</span>
+        <span className={ui.label}>Password</span>
         <input
           name="password"
           type="password"
           required
           autoComplete="current-password"
-          className="rounded border px-3 py-2"
+          className={ui.input}
         />
       </label>
 
-      {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+      {state?.error && <p className={ui.error}>{state.error}</p>}
 
-      <button disabled={pending} className="rounded bg-black px-4 py-2 text-white disabled:opacity-50 dark:bg-white dark:text-black">
+      <button disabled={pending} className={ui.button}>
         {pending ? "Logging in..." : "Log in"}
       </button>
     </form>
