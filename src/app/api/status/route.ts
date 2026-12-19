@@ -23,8 +23,8 @@ export async function GET() {
       return Response.json({ state: "up", app: ping.app, status: ping.status });
     }
 
-    // Render sends 502 or 503 while the service is starting
-    if (res.status === 502 || res.status === 503) {
+    // Render can send 429, 502 or 503 while the service is starting
+    if (res.status === 429 || res.status === 502 || res.status === 503) {
       return Response.json({ state: "waking" });
     }
 

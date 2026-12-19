@@ -8,7 +8,7 @@ type Status =
   | { state: "down"; detail: string };
 
 const CHECK_EVERY_MS = 5_000;
-const GIVE_UP_AFTER_MS = 5 * 60_000;
+const GIVE_UP_AFTER_MS = 10 * 60_000;
 // a cold start usually takes 1 to 3 minutes, used for the rough progress bar
 const USUAL_WAKE_MS = 3 * 60_000;
 
@@ -79,7 +79,7 @@ export function ApiStatus() {
       <div className="space-y-3">
         <p className="flex items-center gap-2 text-red-400">
           <Dot colour="bg-red-400" />
-          Still no answer after 5 minutes. Something might be wrong with the server.
+          Still no answer after 10 minutes. Something might be wrong with the server.
         </p>
         <button type="button" onClick={tryAgain} className="text-sm text-violet-400 hover:text-violet-300">
           Try again &rarr;
