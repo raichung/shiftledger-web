@@ -1,41 +1,9 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { Code, Dollar, Shield, Sparkle, Clock } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { ui } from "@/components/ui";
+import { ApiStatus } from "./api-status";
 import { DemoButton } from "./demo/demo-button";
-
-type Ping = { status: string; app: string };
-
-// runs on the server, so there are no CORS issues and the API url stays private
-async function getApiStatus(): Promise<Ping | null> {
-  try {
-    const res = await fetch(`${process.env.API_URL}/api/v1/ping`, { cache: "no-store" });
-    if (!res.ok) return null;
-    return res.json();
-  } catch {
-    return null;
-  }
-}
-
-// Only this small piece waits for the API. The rest of the page shows right away.
-async function ApiStatus() {
-  const ping = await getApiStatus();
-  if (!ping) {
-    return (
-      <p className="flex items-center gap-2 text-amber-400">
-        <Dot colour="bg-amber-400" />
-        Could not reach the API. It might be waking up, try again in a minute.
-      </p>
-    );
-  }
-  return (
-    <p className="flex items-center gap-2 text-emerald-400">
-      <Dot colour="bg-emerald-400" ping />
-      Connected to {ping.app} ({ping.status})
-    </p>
-  );
-}
 
 const features = [
   {
@@ -123,16 +91,7 @@ export default function Home() {
           <div className={`mt-10 ${ui.card}`}>
             <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">Backend status</p>
             <div className="mt-2 text-sm">
-              <Suspense
-                fallback={
-                  <p className="flex items-center gap-2 text-zinc-400">
-                    <Dot colour="bg-zinc-500" ping />
-                    Checking the API...
-                  </p>
-                }
-              >
-                <ApiStatus />
-              </Suspense>
+              <ApiStatus />
             </div>
           </div>
         </section>
@@ -178,15 +137,5 @@ export default function Home() {
         </footer>
       </div>
     </main>
-  );
-}
-
-// little status light, it pulses while things are live
-function Dot({ colour, ping = false }: { colour: string; ping?: boolean }) {
-  return (
-    <span className="relative flex h-2.5 w-2.5">
-      {ping && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${colour}`} />}
-      <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${colour}`} />
-    </span>
   );
 }
