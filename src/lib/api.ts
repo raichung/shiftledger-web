@@ -25,7 +25,7 @@ export async function apiAs<T>(token: string | null, path: string, init: Request
       cache: "no-store",
     });
   } catch {
-    throw new ApiError("Could not reach the API. It might be waking up, try again in a minute.", 0);
+    throw new ApiError("The server is waking up (it sleeps on free hosting). Give it a minute or two, then try again.", 0);
   }
 
   if (!res.ok) {
