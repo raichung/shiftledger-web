@@ -5,9 +5,11 @@ import { useEffect, useState } from "react";
 type Status =
   | { state: "up"; app: string; status: string }
   | { state: "waking" }
-  | { state: "down"; detail: string };
+  | { state: "down"; detail: string }
+  | { state: "blocked" };
 
-const CHECK_EVERY_MS = 5_000;
+// every 15 seconds is plenty, asking more often can get the API rate limited
+const CHECK_EVERY_MS = 15_000;
 const GIVE_UP_AFTER_MS = 10 * 60_000;
 // a cold start usually takes 1 to 3 minutes, used for the rough progress bar
 const USUAL_WAKE_MS = 3 * 60_000;
@@ -32,7 +34,8 @@ export function ApiStatus() {
         if (stopped) return;
 
         setResult(status);
-        if (status.state === "up" || Date.now() - start > GIVE_UP_AFTER_MS) {
+        // stop on success, on a firewall block, or after waiting too long
+        if (status.state === "up" || status.state === "blocked" || Date.now() - start > GIVE_UP_AFTER_MS) {
           clearInterval(timer);
           setElapsed(Date.now() - start);
           return;
@@ -71,6 +74,20 @@ export function ApiStatus() {
         Connected to {result.app} ({result.status})
         {elapsed > 10_000 && <span className="text-zinc-500">· woke up in {clock(elapsed)}</span>}
       </p>
+    );
+  }
+
+  if (result.state === "blocked") {
+    return (
+      <div className="space-y-3">
+        <p className="flex items-center gap-2 text-red-400">
+          <Dot colour="bg-red-400" />
+          The API&apos;s host is limiting requests right now. Please try again in a few minutes.
+        </p>
+        <button type="button" onClick={tryAgain} className="text-sm text-violet-400 hover:text-violet-300">
+          Try again &rarr;
+        </button>
+      </div>
     );
   }
 

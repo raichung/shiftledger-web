@@ -24,7 +24,7 @@ The Next.js frontend for [ShiftLedger](https://github.com/raichung/shiftledger),
 - **Login token in an httpOnly cookie.** JavaScript in the page can't read it, which keeps it safe from XSS. It expires after an hour, same as the token.
 - **Server actions for forms.** Login, add job and log shift post straight to server functions. Errors come back to the form without losing what you typed.
 - **Streaming with Suspense.** The page shell loads instantly and the parts that need the API stream in after, so a slow API doesn't block the whole page.
-- **Handles a sleeping API.** The API is on Render's free plan, which sleeps after 15 minutes. The home page checks `/api/status` every 5 seconds and shows live progress while it wakes up, instead of just failing.
+- **Handles a sleeping API.** The API is on Render's free plan, which sleeps after 15 minutes. The home page checks `/api/status` every 15 seconds and shows live progress while it wakes up, instead of just failing.
 - **Adelaide time.** Shift times go to the API with the right offset (+10:30 or +09:30), even on the nights daylight saving changes.
 
 ## The AI quick log

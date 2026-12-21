@@ -7,6 +7,7 @@ import { connection } from "next/server";
 //   up      the API answered the ping
 //   waking  Render is starting the API back up (it sleeps after 15 minutes on the free plan)
 //   down    the API is awake but sent back an error
+//   blocked Render's firewall (Cloudflare) is limiting requests, so stop asking for a while
 export async function GET() {
   // always check live, never serve a cached answer
   await connection();
@@ -23,7 +24,12 @@ export async function GET() {
       return Response.json({ state: "up", app: ping.app, status: ping.status });
     }
 
-    // Render can send 429, 502 or 503 while the service is starting
+    // Cloudflare in front of Render has flagged too many requests and sent a bot check
+    if (res.headers.get("cf-mitigated") === "challenge") {
+      return Response.json({ state: "blocked" });
+    }
+
+    // Render sends 429, 502 or 503 while the service is starting
     if (res.status === 429 || res.status === 502 || res.status === 503) {
       return Response.json({ state: "waking" });
     }
